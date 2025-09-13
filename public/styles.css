@@ -1,0 +1,246 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #0b1220;
+  --text: #e5e7eb;
+  --sub: #9ca3af;
+  --brand: #14b8a6;
+  --outline: #334155;
+  --ring: rgba(20, 184, 166, .25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(15,23,42,.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #0b1220;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ✅ For <img class="logo"> */
+.logo {
+  width: 50px;
+  height: auto;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.nav a {
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: .2s;
+}
+.nav a:hover {
+  border-color: var(--outline);
+  background: rgba(255,255,255,.02);
+}
+
+/* Reusable button styles (for other uses, not nav links) */
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--outline);
+}
+.btn.primary {
+  background: var(--brand);
+  color: #00110f;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 10px 20px var(--ring);
+}
+.btn.outline { background: transparent; }
+
+.section { padding: 40px 0; }
+.section.muted {
+  background: var(--muted);
+  border-top: 1px solid #0b1220;
+  border-bottom: 1px solid #0b1220;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+  align-items: center;
+  padding: 40px 24px 20px;
+}
+.hero h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 12px;
+}
+.hero p {
+  color: var(--sub);
+  margin: 0 0 20px;
+}
+
+.hero-art {
+  position: relative;
+  height: 320px;
+}
+.hero-art .shield {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(20,184,166,.2), transparent 40%),
+    linear-gradient(135deg, #0ea5e9, #14b8a6);
+  border-radius: 24px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.3);
+  clip-path: polygon(50% 0, 90% 20%, 80% 100%, 20% 100%, 10% 20%);
+}
+.hero-art .rings {
+  position: absolute;
+  inset: 10%;
+  border: 2px dashed var(--outline);
+  border-radius: 20px;
+  animation: spin 18s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.grid.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.cards .card { min-height: 120px; }
+
+.tick { list-style: none; padding-left: 0; margin: 0; }
+.tick li {
+  margin: 10px 0;
+  padding-left: 28px;
+  position: relative;
+  color: var(--text);
+}
+.tick li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand);
+}
+.tick.cols { columns: 2; column-gap: 32px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips .chip {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.note { color: var(--sub); margin-top: 8px; }
+
+.badge {
+  display: inline-block;
+  background: #052e2a;
+  border: 1px solid #0b4a43;
+  color: #a7fff1;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.form label { display: block; margin-bottom: 12px; }
+.form label span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sub);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  color: var(--text);
+  border-radius: 10px;
+  outline: 0;
+}
+input:focus, textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.status { margin-top: 10px; color: var(--sub); }
+
+.footer {
+  border-top: 1px solid #0b1220;
+  background: #020617;
+}
+
+@media (max-width:900px) {
+  .hero { grid-template-columns: 1fr; }
+  .grid.two { grid-template-columns: 1fr; }
+  .tick.cols { columns: 1; }
+}
+
+.header .nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: nowrap; /* ✅ keep everything on one line */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap; /* ✅ prevents logo + text breaking */
+}
+
+.nav nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  white-space: nowrap;
+}
